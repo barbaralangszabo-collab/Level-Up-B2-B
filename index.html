@@ -1442,7 +1442,7 @@
           ${xOf(item.word).st ? `<p class="stress" title="Stressed syllable in bold">🗣️ ${stressHTML(xOf(item.word).st)}</p>` : ''}
           <p style="margin-bottom:10px; font-size:16px; color:var(--text-2);">${item.def}</p>
           <p style="font-size:17px; line-height: 1.6;">${item.ex} <button type="button" class="say-btn small" onclick="saySentence(this)" aria-label="Listen to the example" title="Listen to the example">🔊</button></p>
-          ${xOf(item.word).col.length ? `<p class="cols"><span>Goes with:</span> ${xOf(item.word).col.map(c => `<i>${c}</i>`).join(' · ')}</p>` : ''}
+          ${xOf(item.word).col.length ? `<p class="cols"><span>Common phrases:</span> ${xOf(item.word).col.map(c => `<i>${c}</i>`).join(' · ')}</p>` : ''}
         </div>
       `).join('');
     }
