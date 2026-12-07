@@ -255,12 +255,9 @@
     .exposure-card h3 { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 4px 8px; }
     .alt-word { font-weight: 700; color: var(--text-2); font-size: 0.8em; white-space: nowrap; }
     .card-tools { display: flex; align-items: center; gap: 6px; }
-    .hu-btn, .star-btn { border: 2px solid var(--tint-light); background: #fff; border-radius: 999px; font-weight: 800; font-size: 12px; padding: 3px 9px; cursor: pointer; color: var(--text-2); }
+    .star-btn { border: 2px solid var(--tint-light); background: #fff; border-radius: 999px; font-weight: 800; font-size: 12px; padding: 3px 9px; cursor: pointer; color: var(--text-2); }
     .star-btn { font-size: 15px; padding: 1px 8px; color: #c9c9c9; }
     .star-btn.on { color: #e0a100; border-color: #f2d27a; background: #fff8e1; }
-    .hu-btn[aria-pressed="true"] { background: var(--hero-ocean-teal); color: #fff; border-color: var(--hero-ocean-teal); }
-    .hu-mean { display: none; font-weight: 800; color: #9a3412; margin: 0 0 8px; font-size: 16px; }
-    .exposure-card.show-hu .hu-mean { display: block; }
     .stress { margin: -4px 0 8px; font-size: 16px; color: var(--text-2); letter-spacing: .3px; }
     .stress b { color: #0b3b37; text-transform: uppercase; }
     .cols { margin-top: 8px; font-size: 15px; color: var(--text-2); }
@@ -282,7 +279,6 @@
     .q-opt.ok { border-color: #15803d; background: #dcfce7; }
     .q-opt.no { border-color: #c2410c; background: #ffedd5; }
     .quiz-fb { margin-top: 12px; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .hint-hu { color: #9a3412; font-weight: 700; }
     .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .card-top .badge-basic { margin-bottom: 0; }
@@ -1290,70 +1286,70 @@
       'linear-gradient(135deg, #F2FAF8 0%, #E6F3F0 100%)'
     ];
 
-    /* Hungarian meaning, word stress (CAPS = stressed syllable) and common partners for every word */
+    /* word stress (CAPS = stressed syllable) and common partners for every word */
     const wordExtra = {
-      "Substantial": {hu:"jelentős, tekintélyes", st:"sub-STAN-tial", col:["a substantial amount","a substantial increase","substantial evidence"]},
-      "Considerable": {hu:"jelentős, számottevő", st:"con-SID-er-a-ble", col:["considerable effort","a considerable number","considerable damage"]},
-      "Monumental": {hu:"hatalmas, monumentális", st:"mon-u-MEN-tal", col:["a monumental task","a monumental achievement","a monumental mistake"]},
-      "Negligible": {hu:"elhanyagolható", st:"NEG-li-gi-ble", col:["a negligible amount","negligible risk","a negligible effect"]},
-      "Modest": {hu:"szerény, mérsékelt", st:"MOD-est", col:["a modest income","a modest increase","a modest house"]},
-      "Miniature": {hu:"miniatűr, apró", st:"MIN-ia-ture", col:["a miniature model","a miniature garden","in miniature"]},
-      "Exceptional": {hu:"kivételes, rendkívüli", st:"ex-CEP-tion-al", col:["exceptional quality","an exceptional student","in exceptional cases"]},
-      "Beneficial": {hu:"hasznos, előnyös", st:"ben-e-FI-cial", col:["beneficial effects","mutually beneficial","beneficial to health"]},
-      "Exquisite": {hu:"csodálatos, kifinomult", st:"ex-QUI-site", col:["exquisite taste","exquisite detail","an exquisite dress"]},
-      "Detrimental": {hu:"káros, ártalmas", st:"det-ri-MEN-tal", col:["detrimental effects","detrimental to health","a detrimental impact"]},
-      "Substandard": {hu:"gyenge minőségű, nem megfelelő", st:"sub-STAN-dard", col:["substandard housing","substandard work","substandard products"]},
-      "Dreadful": {hu:"borzalmas, rettenetes", st:"DREAD-ful", col:["dreadful weather","a dreadful mistake","feel dreadful"]},
-      "Paramount": {hu:"legfontosabb, elsődleges", st:"PAR-a-mount", col:["of paramount importance","safety is paramount","a paramount concern"]},
-      "Pivotal": {hu:"kulcsfontosságú, döntő", st:"PIV-o-tal", col:["a pivotal role","a pivotal moment","pivotal in"]},
-      "Essential": {hu:"nélkülözhetetlen, alapvető", st:"es-SEN-tial", col:["essential skills","absolutely essential","essential for success"]},
-      "Fundamental": {hu:"alapvető, sarkalatos", st:"fun-da-MEN-tal", col:["a fundamental change","fundamental rights","a fundamental principle"]},
-      "Astute": {hu:"éles eszű, ravasz", st:"a-STUTE", col:["an astute observation","an astute businessman","astute decisions"]},
-      "Ingenious": {hu:"zseniális, leleményes", st:"in-GEN-ious", col:["an ingenious idea","an ingenious solution","an ingenious device"]},
-      "Perceptive": {hu:"éleslátó, jó megfigyelő", st:"per-CEP-tive", col:["a perceptive comment","highly perceptive","a perceptive reader"]},
-      "Plausible": {hu:"hihető, elfogadható", st:"PLAU-si-ble", col:["a plausible explanation","a plausible excuse","perfectly plausible"]},
-      "Compelling": {hu:"meggyőző, lebilincselő", st:"com-PEL-ling", col:["a compelling argument","compelling evidence","a compelling story"]},
-      "Ambiguous": {hu:"kétértelmű", st:"am-BIG-u-ous", col:["an ambiguous answer","ambiguous wording","deliberately ambiguous"]},
-      "Vague": {hu:"homályos, bizonytalan", st:"VAGUE", col:["a vague answer","a vague idea","a vague memory"]},
-      "Elated": {hu:"felvillanyozott, nagyon boldog", st:"e-LA-ted", col:["feel elated","elated by the news","elated fans"]},
-      "Jubilant": {hu:"ujjongó, diadalmas", st:"JU-bi-lant", col:["jubilant crowds","jubilant fans","a jubilant mood"]},
-      "Contented": {hu:"elégedett, megelégedett", st:"con-TEN-ted", col:["a contented smile","feel contented","a contented life"]},
-      "Despondent": {hu:"csüggedt, levert", st:"de-SPON-dent", col:["feel despondent","grow despondent","despondent about"]},
-      "Melancholy": {hu:"mélabús, melankolikus", st:"MEL-an-chol-y", col:["a melancholy mood","a melancholy song","a sense of melancholy"]},
-      "Disheartened": {hu:"elkeseredett, elcsüggedt", st:"dis-HEART-ened", col:["feel disheartened","disheartened by","deeply disheartened"]},
-      "Exasperated": {hu:"bosszús, elkeseredett", st:"ex-AS-per-a-ted", col:["an exasperated sigh","exasperated by","an exasperated look"]},
-      "Conscientious": {hu:"lelkiismeretes", st:"con-sci-EN-tious", col:["a conscientious worker","a conscientious student","conscientious about"]},
-      "Hospitable": {hu:"vendégszerető", st:"hos-PIT-a-ble", col:["hospitable people","a hospitable welcome","a hospitable host"]},
-      "Affable": {hu:"barátságos, nyájas", st:"AF-fa-ble", col:["an affable manner","an affable man","affable and relaxed"]},
-      "Apprehensive": {hu:"aggódó, nyugtalan", st:"ap-pre-HEN-sive", col:["feel apprehensive","apprehensive about","an apprehensive look"]},
-      "Reluctant": {hu:"vonakodó, kelletlen", st:"re-LUC-tant", col:["reluctant to admit","a reluctant hero","reluctant agreement"]},
-      "Impartial": {hu:"pártatlan, elfogulatlan", st:"im-PAR-tial", col:["an impartial judge","impartial advice","remain impartial"]},
-      "Picturesque": {hu:"festői", st:"pic-tur-ESQUE", col:["a picturesque village","picturesque scenery","a picturesque harbour"]},
-      "Scenic": {hu:"festői, szép kilátású", st:"SCE-nic", col:["a scenic route","scenic views","a scenic drive"]},
-      "Hectic": {hu:"zsúfolt, rohanós", st:"HEC-tic", col:["a hectic schedule","a hectic day","hectic life"]},
-      "Bustling": {hu:"nyüzsgő, forgalmas", st:"BUS-tling", col:["a bustling city","a bustling market","bustling streets"]},
-      "Obsolete": {hu:"elavult", st:"ob-so-LETE", col:["become obsolete","obsolete technology","obsolete equipment"]},
-      "Sustainable": {hu:"fenntartható", st:"sus-TAIN-a-ble", col:["sustainable development","sustainable energy","sustainable tourism"]},
-      "Affordable": {hu:"megfizethető", st:"af-FORD-a-ble", col:["affordable housing","affordable prices","an affordable option"]},
-      "Reasonable": {hu:"elfogadható, észszerű", st:"REA-son-a-ble", col:["a reasonable price","a reasonable request","reasonable doubt"]},
-      "Exorbitant": {hu:"megfizethetetlen, horribilis", st:"ex-OR-bi-tant", col:["exorbitant prices","exorbitant fees","an exorbitant rent"]},
-      "Priceless": {hu:"felbecsülhetetlen értékű", st:"PRICE-less", col:["a priceless painting","priceless advice","a priceless moment"]},
-      "Rapid": {hu:"gyors, sebes", st:"RAP-id", col:["rapid growth","rapid change","a rapid increase"]},
-      "Abrupt": {hu:"hirtelen, váratlan", st:"a-BRUPT", col:["an abrupt end","an abrupt change","an abrupt stop"]},
-      "Gradual": {hu:"fokozatos", st:"GRAD-u-al", col:["a gradual improvement","a gradual change","a gradual decline"]},
-      "Fleeting": {hu:"futó, múló", st:"FLEET-ing", col:["a fleeting glimpse","a fleeting moment","a fleeting visit"]},
-      "Inevitable": {hu:"elkerülhetetlen", st:"in-EV-i-ta-ble", col:["inevitable consequences","almost inevitable","the inevitable question"]},
-      "Arduous": {hu:"fáradságos, megerőltető", st:"AR-du-ous", col:["an arduous journey","an arduous task","an arduous climb"]},
-      "Demanding": {hu:"megterhelő, igényes", st:"de-MAND-ing", col:["a demanding job","physically demanding","a demanding boss"]},
-      "Straightforward": {hu:"egyszerű, egyértelmű", st:"straight-FOR-ward", col:["a straightforward answer","straightforward instructions","fairly straightforward"]},
-      "Effortless": {hu:"könnyed, erőfeszítés nélküli", st:"EF-fort-less", col:["effortless grace","an effortless style","make it look effortless"]},
-      "Widespread": {hu:"széles körben elterjedt", st:"WIDE-spread", col:["widespread support","widespread concern","widespread use"]},
-      "Prevalent": {hu:"elterjedt, uralkodó", st:"PREV-a-lent", col:["increasingly prevalent","prevalent among young people","a prevalent view"]},
-      "Scarce": {hu:"szűkös, ritka", st:"SCARCE", col:["scarce resources","become scarce","jobs are scarce"]},
-      "Unprecedented": {hu:"példátlan, soha nem látott", st:"un-PREC-e-dent-ed", col:["unprecedented levels","on an unprecedented scale","an unprecedented event"]},
-      "Bound (to)": {hu:"biztosan, minden bizonnyal", st:"BOUND", col:["be bound to happen","bound to succeed","bound to be late"]},
-      "Evident": {hu:"nyilvánvaló, egyértelmű", st:"EV-i-dent", col:["clearly evident","it is evident that","evident from"]},
-      "Unmistakable": {hu:"összetéveszthetetlen", st:"un-mis-TAKE-a-ble", col:["an unmistakable voice","unmistakable signs","an unmistakable smell"]}
+      "Substantial": {st:"sub-STAN-tial", col:["a substantial amount","a substantial increase","substantial evidence"]},
+      "Considerable": {st:"con-SID-er-a-ble", col:["considerable effort","a considerable number","considerable damage"]},
+      "Monumental": {st:"mon-u-MEN-tal", col:["a monumental task","a monumental achievement","a monumental mistake"]},
+      "Negligible": {st:"NEG-li-gi-ble", col:["a negligible amount","negligible risk","a negligible effect"]},
+      "Modest": {st:"MOD-est", col:["a modest income","a modest increase","a modest house"]},
+      "Miniature": {st:"MIN-ia-ture", col:["a miniature model","a miniature garden","in miniature"]},
+      "Exceptional": {st:"ex-CEP-tion-al", col:["exceptional quality","an exceptional student","in exceptional cases"]},
+      "Beneficial": {st:"ben-e-FI-cial", col:["beneficial effects","mutually beneficial","beneficial to health"]},
+      "Exquisite": {st:"ex-QUI-site", col:["exquisite taste","exquisite detail","an exquisite dress"]},
+      "Detrimental": {st:"det-ri-MEN-tal", col:["detrimental effects","detrimental to health","a detrimental impact"]},
+      "Substandard": {st:"sub-STAN-dard", col:["substandard housing","substandard work","substandard products"]},
+      "Dreadful": {st:"DREAD-ful", col:["dreadful weather","a dreadful mistake","feel dreadful"]},
+      "Paramount": {st:"PAR-a-mount", col:["of paramount importance","safety is paramount","a paramount concern"]},
+      "Pivotal": {st:"PIV-o-tal", col:["a pivotal role","a pivotal moment","pivotal in"]},
+      "Essential": {st:"es-SEN-tial", col:["essential skills","absolutely essential","essential for success"]},
+      "Fundamental": {st:"fun-da-MEN-tal", col:["a fundamental change","fundamental rights","a fundamental principle"]},
+      "Astute": {st:"a-STUTE", col:["an astute observation","an astute businessman","astute decisions"]},
+      "Ingenious": {st:"in-GEN-ious", col:["an ingenious idea","an ingenious solution","an ingenious device"]},
+      "Perceptive": {st:"per-CEP-tive", col:["a perceptive comment","highly perceptive","a perceptive reader"]},
+      "Plausible": {st:"PLAU-si-ble", col:["a plausible explanation","a plausible excuse","perfectly plausible"]},
+      "Compelling": {st:"com-PEL-ling", col:["a compelling argument","compelling evidence","a compelling story"]},
+      "Ambiguous": {st:"am-BIG-u-ous", col:["an ambiguous answer","ambiguous wording","deliberately ambiguous"]},
+      "Vague": {st:"VAGUE", col:["a vague answer","a vague idea","a vague memory"]},
+      "Elated": {st:"e-LA-ted", col:["feel elated","elated by the news","elated fans"]},
+      "Jubilant": {st:"JU-bi-lant", col:["jubilant crowds","jubilant fans","a jubilant mood"]},
+      "Contented": {st:"con-TEN-ted", col:["a contented smile","feel contented","a contented life"]},
+      "Despondent": {st:"de-SPON-dent", col:["feel despondent","grow despondent","despondent about"]},
+      "Melancholy": {st:"MEL-an-chol-y", col:["a melancholy mood","a melancholy song","a sense of melancholy"]},
+      "Disheartened": {st:"dis-HEART-ened", col:["feel disheartened","disheartened by","deeply disheartened"]},
+      "Exasperated": {st:"ex-AS-per-a-ted", col:["an exasperated sigh","exasperated by","an exasperated look"]},
+      "Conscientious": {st:"con-sci-EN-tious", col:["a conscientious worker","a conscientious student","conscientious about"]},
+      "Hospitable": {st:"hos-PIT-a-ble", col:["hospitable people","a hospitable welcome","a hospitable host"]},
+      "Affable": {st:"AF-fa-ble", col:["an affable manner","an affable man","affable and relaxed"]},
+      "Apprehensive": {st:"ap-pre-HEN-sive", col:["feel apprehensive","apprehensive about","an apprehensive look"]},
+      "Reluctant": {st:"re-LUC-tant", col:["reluctant to admit","a reluctant hero","reluctant agreement"]},
+      "Impartial": {st:"im-PAR-tial", col:["an impartial judge","impartial advice","remain impartial"]},
+      "Picturesque": {st:"pic-tur-ESQUE", col:["a picturesque village","picturesque scenery","a picturesque harbour"]},
+      "Scenic": {st:"SCE-nic", col:["a scenic route","scenic views","a scenic drive"]},
+      "Hectic": {st:"HEC-tic", col:["a hectic schedule","a hectic day","hectic life"]},
+      "Bustling": {st:"BUS-tling", col:["a bustling city","a bustling market","bustling streets"]},
+      "Obsolete": {st:"ob-so-LETE", col:["become obsolete","obsolete technology","obsolete equipment"]},
+      "Sustainable": {st:"sus-TAIN-a-ble", col:["sustainable development","sustainable energy","sustainable tourism"]},
+      "Affordable": {st:"af-FORD-a-ble", col:["affordable housing","affordable prices","an affordable option"]},
+      "Reasonable": {st:"REA-son-a-ble", col:["a reasonable price","a reasonable request","reasonable doubt"]},
+      "Exorbitant": {st:"ex-OR-bi-tant", col:["exorbitant prices","exorbitant fees","an exorbitant rent"]},
+      "Priceless": {st:"PRICE-less", col:["a priceless painting","priceless advice","a priceless moment"]},
+      "Rapid": {st:"RAP-id", col:["rapid growth","rapid change","a rapid increase"]},
+      "Abrupt": {st:"a-BRUPT", col:["an abrupt end","an abrupt change","an abrupt stop"]},
+      "Gradual": {st:"GRAD-u-al", col:["a gradual improvement","a gradual change","a gradual decline"]},
+      "Fleeting": {st:"FLEET-ing", col:["a fleeting glimpse","a fleeting moment","a fleeting visit"]},
+      "Inevitable": {st:"in-EV-i-ta-ble", col:["inevitable consequences","almost inevitable","the inevitable question"]},
+      "Arduous": {st:"AR-du-ous", col:["an arduous journey","an arduous task","an arduous climb"]},
+      "Demanding": {st:"de-MAND-ing", col:["a demanding job","physically demanding","a demanding boss"]},
+      "Straightforward": {st:"straight-FOR-ward", col:["a straightforward answer","straightforward instructions","fairly straightforward"]},
+      "Effortless": {st:"EF-fort-less", col:["effortless grace","an effortless style","make it look effortless"]},
+      "Widespread": {st:"WIDE-spread", col:["widespread support","widespread concern","widespread use"]},
+      "Prevalent": {st:"PREV-a-lent", col:["increasingly prevalent","prevalent among young people","a prevalent view"]},
+      "Scarce": {st:"SCARCE", col:["scarce resources","become scarce","jobs are scarce"]},
+      "Unprecedented": {st:"un-PREC-e-dent-ed", col:["unprecedented levels","on an unprecedented scale","an unprecedented event"]},
+      "Bound (to)": {st:"BOUND", col:["be bound to happen","bound to succeed","bound to be late"]},
+      "Evident": {st:"EV-i-dent", col:["clearly evident","it is evident that","evident from"]},
+      "Unmistakable": {st:"un-mis-TAKE-a-ble", col:["an unmistakable voice","unmistakable signs","an unmistakable smell"]}
     };
     const xOf = w => wordExtra[w] || {hu:'', st:'', col:[]};
     const stressHTML = st => st ? st.split('-').map(p => p === p.toUpperCase() && /[A-Z]/.test(p) ? `<b>${p.toLowerCase()}</b>` : p).join('·') : '';
@@ -1364,7 +1360,6 @@
     function setHard(list){ try { localStorage.setItem(HARD_KEY, JSON.stringify([...new Set(list)])); } catch(e){} updateHardBtn(); }
     function toggleHard(w){ const h = hardWords(); setHard(h.includes(w) ? h.filter(x=>x!==w) : [...h, w]); const b = document.querySelector(`[data-star="${CSS.escape(w)}"]`); if (b) b.classList.toggle('on', hardWords().includes(w)); }
     function updateHardBtn(){ const b = document.getElementById('hardBtn'); if (b){ const n = hardWords().length; b.textContent = `⭐ My difficult words (${n})`; b.disabled = !n; } }
-    function toggleHu(btn){ const c = btn.closest('.exposure-card'); c.classList.toggle('show-hu'); btn.setAttribute('aria-pressed', c.classList.contains('show-hu')); }
 
     /* ✅ Check yourself: 8 quick questions from the open topic (or from the difficult words) */
     let quiz = null;
@@ -1423,7 +1418,7 @@
       document.querySelectorAll('#quizBox .q-opt').forEach(b => { b.disabled = true; if (b.textContent === q.a) b.classList.add('ok'); });
       if (ok){ quiz.score++; if (quiz.title === 'My difficult words') setHard(hardWords().filter(w => w !== q.w)); } else { btn.classList.add('no'); quiz.wrong.push(q.w); setHard([...hardWords(), q.w]); }
       const x = xOf(q.w);
-      document.getElementById('quizFb').innerHTML = `${ok ? '✔ Correct!' : '✘ The answer is <b>' + q.a + '</b>.'} <span class="hint-hu">(${x.hu})</span>
+      document.getElementById('quizFb').innerHTML = `${ok ? '✔ Correct!' : '✘ The answer is <b>' + q.a + '</b>.'}
         <button type="button" class="q-btn" onclick="quiz.i++; drawQuiz()">${quiz.i + 1 < quiz.qs.length ? 'Next ➜' : 'See my score'}</button>`;
       if (ok) sayWord(q.a);
     }
@@ -1440,12 +1435,11 @@
       const grid = document.getElementById('exposure-grid-content');
       grid.innerHTML = adjectiveData[cat].map((item, i) => `
         <div class="exposure-card" style="background: ${cardWatercolours[i % cardWatercolours.length]};">
-          <div class="card-top"><span class="badge-basic">${item.basic}</span><span class="card-tools"><button type="button" class="hu-btn" onclick="toggleHu(this)" aria-pressed="false" title="Show the Hungarian meaning">HU</button><button type="button" class="star-btn ${hardWords().includes(item.word) ? 'on' : ''}" data-star="${item.word}" onclick="toggleHard(${JSON.stringify(item.word).replace(/"/g,'&quot;')})" title="Add to my difficult words" aria-label="Add ${item.word} to my difficult words">★</button><span class="badge-register">${item.reg}</span></span></div>
+          <div class="card-top"><span class="badge-basic">${item.basic}</span><span class="card-tools"><button type="button" class="star-btn ${hardWords().includes(item.word) ? 'on' : ''}" data-star="${item.word}" onclick="toggleHard(${JSON.stringify(item.word).replace(/"/g,'&quot;')})" title="Add to my difficult words" aria-label="Add ${item.word} to my difficult words">★</button><span class="badge-register">${item.reg}</span></span></div>
           <h3>${item.word}${item.alt ? ` <span class="alt-word">– ${item.alt}</span>` : ''}
             <button type="button" class="say-btn" onclick="sayWord(${JSON.stringify(item.word.replace(/\s*\(.*?\)/,'') + (item.alt ? ', ' + item.alt : '')).replace(/"/g,'&quot;')})" aria-label="Listen to ${item.word}" title="Listen">🔊</button>
 </h3>
           ${xOf(item.word).st ? `<p class="stress" title="Stressed syllable in bold">🗣️ ${stressHTML(xOf(item.word).st)}</p>` : ''}
-          <p class="hu-mean">🇭🇺 ${xOf(item.word).hu}</p>
           <p style="margin-bottom:10px; font-size:16px; color:var(--text-2);">${item.def}</p>
           <p style="font-size:17px; line-height: 1.6;">${item.ex} <button type="button" class="say-btn small" onclick="saySentence(this)" aria-label="Listen to the example" title="Listen to the example">🔊</button></p>
           ${xOf(item.word).col.length ? `<p class="cols"><span>Goes with:</span> ${xOf(item.word).col.map(c => `<i>${c}</i>`).join(' · ')}</p>` : ''}
