@@ -252,6 +252,13 @@
     @keyframes balloon-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
     
     .badge-register { font-size: 10px; font-family: var(--font-main); padding: 2px 7px; border-radius: 999px; background: var(--amber-300); color: #6E5320; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+    .exposure-card h3 { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 4px 8px; }
+    .alt-word { font-weight: 700; color: var(--text-2); font-size: 0.8em; white-space: nowrap; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-top .badge-basic { margin-bottom: 0; }
+    .say-btn { border: 2px solid var(--tint-light); background: #fff; border-radius: 999px; width: 38px; height: 38px; font-size: 18px; cursor: pointer; vertical-align: middle; margin: 0 6px; line-height: 1; }
+    .say-btn:hover, .say-btn:focus-visible { border-color: var(--hero-ocean-teal); outline: none; }
+    .say-btn.small { width: 30px; height: 30px; font-size: 14px; margin: 0 0 0 4px; }
     .badge-basic { font-size: 17px; font-family: var(--font-main); padding: 5px 12px; border-radius: 8px; background: #DCEBF5; color: #234E6B; font-weight: 800; display: inline-block; margin-bottom: 10px; border: 1px solid #B9D4E8; }
 
     .context-highlight { background: var(--amber-300); color: var(--text); font-weight: 800; font-size: 20px; padding: 2px 8px; border-radius: 6px; display: inline-block; }
@@ -667,90 +674,90 @@
     // --- COMPLETE DATASET: ALL 51 ADJECTIVES ACROSS 12 CATEGORIES ---
     const adjectiveData = {
       "Size, Scale & Quantity": [
-        { word: "Substantial", basic: "big / large", reg: "Formal / Academic", def: "Large in size, value, or degree.", ex: "The firm invested a <span class='context-highlight'>substantial</span> amount in renewable energy." },
-        { word: "Considerable", basic: "big / noticeable", reg: "Formal / Academic", def: "Notably large or significant in extent.", ex: "She made <span class='context-highlight'>considerable</span> progress in her studies." },
-        { word: "Monumental", basic: "huge / historic", reg: "Literary / Vivid", def: "Great in magnitude or historical significance.", ex: "Constructing the dam was a <span class='context-highlight'>monumental</span> undertaking." },
-        { word: "Negligible", basic: "tiny / unimportant", reg: "Formal / Academic", def: "So small or unimportant as to be disregarded.", ex: "The policy change had a <span class='context-highlight'>negligible</span> impact on sales." },
-        { word: "Modest", basic: "small / humble", reg: "Neutral / Nuanced", def: "Relatively moderate or limited in size.", ex: "They started the project with a <span class='context-highlight'>modest</span> budget." },
-        { word: "Miniature", basic: "very small", reg: "Literary / Vivid", def: "Represented on a greatly reduced scale.", ex: "The artist designed an intricate <span class='context-highlight'>miniature</span> village." }
+        { word: "Substantial", basic: "big", alt: "", reg: "Formal", def: "Large in size, value, or degree.", ex: "The firm invested a <span class='context-highlight'>substantial</span> amount in renewable energy." },
+        { word: "Considerable", basic: "big", alt: "noticeable", reg: "Formal", def: "Notably large or significant in extent.", ex: "She made <span class='context-highlight'>considerable</span> progress in her studies." },
+        { word: "Monumental", basic: "huge", alt: "historic", reg: "Literary", def: "Great in magnitude or historical significance.", ex: "Constructing the dam was a <span class='context-highlight'>monumental</span> undertaking." },
+        { word: "Negligible", basic: "tiny", alt: "", reg: "Formal", def: "So small or unimportant as to be disregarded.", ex: "The policy change had a <span class='context-highlight'>negligible</span> impact on sales." },
+        { word: "Modest", basic: "small", alt: "humble", reg: "Neutral", def: "Relatively moderate or limited in size.", ex: "They started the project with a <span class='context-highlight'>modest</span> budget." },
+        { word: "Miniature", basic: "very small", alt: "", reg: "Literary", def: "Represented on a greatly reduced scale.", ex: "The artist designed an intricate <span class='context-highlight'>miniature</span> village." }
       ],
       "Quality & Evaluation": [
-        { word: "Exceptional", basic: "very good", reg: "Formal / Academic", def: "Unusually good or outstanding.", ex: "The team demonstrated <span class='context-highlight'>exceptional</span> results during testing." },
-        { word: "Beneficial", basic: "good / helpful", reg: "Neutral / Academic", def: "Favorable or producing positive results.", ex: "Regular exercise is highly <span class='context-highlight'>beneficial</span> for mental health." },
-        { word: "Exquisite", basic: "beautiful / delicate", reg: "Literary / Vivid", def: "Extremely beautiful and delicate.", ex: "The museum holds an <span class='context-highlight'>exquisite</span> collection of fine art." },
-        { word: "Detrimental", basic: "bad / harmful", reg: "Formal / Academic", def: "Tending to cause damage or harm.", ex: "Excessive stress has a <span class='context-highlight'>detrimental</span> effect on immunity." },
-        { word: "Substandard", basic: "poor / low quality", reg: "Neutral / Formal", def: "Below an acceptable quality level.", ex: "The building was built using <span class='context-highlight'>substandard</span> materials." },
-        { word: "Dreadful", basic: "terrible / awful", reg: "Spoken / Vivid", def: "Extremely unpleasant or shock-inducing.", ex: "We encountered <span class='context-highlight'>dreadful</span> weather throughout the trip." }
+        { word: "Exceptional", basic: "very good", alt: "", reg: "Formal", def: "Unusually good or outstanding.", ex: "The team demonstrated <span class='context-highlight'>exceptional</span> results during testing." },
+        { word: "Beneficial", basic: "good", alt: "", reg: "Academic", def: "Favorable or producing positive results.", ex: "Regular exercise is highly <span class='context-highlight'>beneficial</span> for mental health." },
+        { word: "Exquisite", basic: "beautiful", alt: "delicate", reg: "Literary", def: "Extremely beautiful and delicate.", ex: "The museum holds an <span class='context-highlight'>exquisite</span> collection of fine art." },
+        { word: "Detrimental", basic: "bad", alt: "harmful", reg: "Formal", def: "Tending to cause damage or harm.", ex: "Excessive stress has a <span class='context-highlight'>detrimental</span> effect on immunity." },
+        { word: "Substandard", basic: "poor", alt: "", reg: "Formal", def: "Below an acceptable quality level.", ex: "The building was built using <span class='context-highlight'>substandard</span> materials." },
+        { word: "Dreadful", basic: "terrible", alt: "", reg: "Informal", def: "Extremely unpleasant or shock-inducing.", ex: "We encountered <span class='context-highlight'>dreadful</span> weather throughout the trip." }
       ],
       "Importance & Priority": [
-        { word: "Paramount", basic: "top priority / most important", reg: "Formal / Essay", def: "More important than anything else; supreme.", ex: "Ensuring safety is of <span class='context-highlight'>paramount</span> importance." },
-        { word: "Pivotal", basic: "key / crucial", reg: "Academic / Vivid", def: "Crucial in relation to the development of something.", ex: "The discovery played a <span class='context-highlight'>pivotal</span> role in modern medicine." },
-        { word: "Essential", basic: "vital / necessary", reg: "Neutral / Nuanced", def: "Absolutely necessary; extremely important.", ex: "Effective communication is <span class='context-highlight'>essential</span> for teamwork." },
-        { word: "Fundamental", basic: "basic / core", reg: "Academic", def: "Forming a necessary base or core.", ex: "Freedom of speech is a <span class='context-highlight'>fundamental</span> right." }
+        { word: "Paramount", basic: "most important", alt: "", reg: "Formal", def: "More important than anything else; supreme.", ex: "Ensuring safety is of <span class='context-highlight'>paramount</span> importance." },
+        { word: "Pivotal", basic: "key", alt: "crucial", reg: "Academic", def: "Crucial in relation to the development of something.", ex: "The discovery played a <span class='context-highlight'>pivotal</span> role in modern medicine." },
+        { word: "Essential", basic: "necessary", alt: "vital", reg: "Neutral", def: "Absolutely necessary; extremely important.", ex: "Effective communication is <span class='context-highlight'>essential</span> for teamwork." },
+        { word: "Fundamental", basic: "basic", alt: "core", reg: "Academic", def: "Forming a necessary base or core.", ex: "Freedom of speech is a <span class='context-highlight'>fundamental</span> right." }
       ],
       "Intelligence, Ideas & Arguments": [
-        { word: "Astute", basic: "clever / sharp", reg: "Formal / Business", def: "Having an ability to accurately assess situations.", ex: "He made an <span class='context-highlight'>astute</span> observation regarding market trends." },
-        { word: "Ingenious", basic: "creative / smart", reg: "Literary / Vivid", def: "Clever, original, and inventive.", ex: "She came up with an <span class='context-highlight'>ingenious</span> solution to the problem." },
-        { word: "Perceptive", basic: "observant / insightful", reg: "Neutral / Nuanced", def: "Showing insight and sensitive understanding.", ex: "Her <span class='context-highlight'>perceptive</span> comments guided the negotiation." },
-        { word: "Plausible", basic: "believable / reasonable", reg: "Academic", def: "Seeming reasonable or probable.", ex: "The scientist offered a <span class='context-highlight'>plausible</span> explanation for the phenomenon." },
-        { word: "Compelling", basic: "convincing / strong", reg: "Formal / Review", def: "Evoking interest or attention in a powerful way.", ex: "The lawyer presented a <span class='context-highlight'>compelling</span> argument to the jury." },
-        { word: "Ambiguous", basic: "unclear / vague", reg: "Academic", def: "Open to more than one interpretation.", ex: "The contract contained <span class='context-highlight'>ambiguous</span> phrasing." },
-        { word: "Vague", basic: "imprecise / hazy", reg: "Neutral", def: "Unfocused or imprecise in expression.", ex: "He gave a <span class='context-highlight'>vague</span> response when questioned." }
+        { word: "Astute", basic: "clever", alt: "", reg: "Formal", def: "Having an ability to accurately assess situations.", ex: "He made an <span class='context-highlight'>astute</span> observation regarding market trends." },
+        { word: "Ingenious", basic: "clever", alt: "", reg: "Literary", def: "Clever, original, and inventive.", ex: "She came up with an <span class='context-highlight'>ingenious</span> solution to the problem." },
+        { word: "Perceptive", basic: "observant", alt: "insightful", reg: "Neutral", def: "Showing insight and sensitive understanding.", ex: "Her <span class='context-highlight'>perceptive</span> comments guided the negotiation." },
+        { word: "Plausible", basic: "believable", alt: "", reg: "Academic", def: "Seeming reasonable or probable.", ex: "The scientist offered a <span class='context-highlight'>plausible</span> explanation for the phenomenon." },
+        { word: "Compelling", basic: "convincing", alt: "", reg: "Formal", def: "Evoking interest or attention in a powerful way.", ex: "The lawyer presented a <span class='context-highlight'>compelling</span> argument to the jury." },
+        { word: "Ambiguous", basic: "unclear", alt: "", reg: "Academic", def: "Open to more than one interpretation.", ex: "The contract contained <span class='context-highlight'>ambiguous</span> phrasing." },
+        { word: "Vague", basic: "unclear", alt: "imprecise", reg: "Neutral", def: "Unfocused or imprecise in expression.", ex: "He gave a <span class='context-highlight'>vague</span> response when questioned." }
       ],
       "Emotions & Moods": [
-        { word: "Elated", basic: "thrilled / very happy", reg: "Literary / Vivid", def: "Ecstatically happy or delighted.", ex: "The winners were <span class='context-highlight'>elated</span> by the announcement." },
-        { word: "Jubilant", basic: "joyful / celebrating", reg: "Formal / News", def: "Feeling or expressing great joy and triumph.", ex: "A <span class='context-highlight'>jubilant</span> crowd gathered outside the stadium." },
-        { word: "Contented", basic: "satisfied / peaceful", reg: "Neutral / Nuanced", def: "Feeling quiet happiness and satisfaction.", ex: "She lived a peaceful and <span class='context-highlight'>contented</span> life." },
-        { word: "Despondent", basic: "hopeless / very sad", reg: "Literary / Vivid", def: "In low spirits from loss of hope.", ex: "He grew <span class='context-highlight'>despondent</span> after the third rejection." },
-        { word: "Melancholy", basic: "gloomy / sad", reg: "Formal / Literary", def: "A pensive, reflective sadness.", ex: "The poem carried a soft, <span class='context-highlight'>melancholy</span> tone." },
-        { word: "Disheartened", basic: "discouraged", reg: "Neutral / Nuanced", def: "Having lost determination or confidence.", ex: "The team felt <span class='context-highlight'>disheartened</span> by the sudden setback." },
-        { word: "Exasperated", basic: "annoyed / frustrated", reg: "Literary / Vivid", def: "Intensely irritated and frustrated.", ex: "She let out an <span class='context-highlight'>exasperated</span> sigh at the delay." }
+        { word: "Elated", basic: "very happy", alt: "thrilled", reg: "Literary", def: "Ecstatically happy or delighted.", ex: "The winners were <span class='context-highlight'>elated</span> by the announcement." },
+        { word: "Jubilant", basic: "joyful", alt: "", reg: "Formal", def: "Feeling or expressing great joy and triumph.", ex: "A <span class='context-highlight'>jubilant</span> crowd gathered outside the stadium." },
+        { word: "Contented", basic: "satisfied", alt: "", reg: "Neutral", def: "Feeling quiet happiness and satisfaction.", ex: "She lived a peaceful and <span class='context-highlight'>contented</span> life." },
+        { word: "Despondent", basic: "very sad", alt: "", reg: "Literary", def: "In low spirits from loss of hope.", ex: "He grew <span class='context-highlight'>despondent</span> after the third rejection." },
+        { word: "Melancholy", basic: "sad", alt: "gloomy", reg: "Literary", def: "A pensive, reflective sadness.", ex: "The poem carried a soft, <span class='context-highlight'>melancholy</span> tone." },
+        { word: "Disheartened", basic: "discouraged", alt: "", reg: "Neutral", def: "Having lost determination or confidence.", ex: "The team felt <span class='context-highlight'>disheartened</span> by the sudden setback." },
+        { word: "Exasperated", basic: "annoyed", alt: "frustrated", reg: "Literary", def: "Intensely irritated and frustrated.", ex: "She let out an <span class='context-highlight'>exasperated</span> sigh at the delay." }
       ],
       "Personal Character & Attitude": [
-        { word: "Conscientious", basic: "hardworking / careful", reg: "Formal / Work", def: "Wishing to do work or duty thoroughly.", ex: "She is a <span class='context-highlight'>conscientious</span> worker who double-checks details." },
-        { word: "Hospitable", basic: "welcoming / friendly", reg: "Formal / Tourism", def: "Friendly and welcoming to visitors.", ex: "The local residents were exceptionally <span class='context-highlight'>hospitable</span>." },
-        { word: "Affable", basic: "easygoing / pleasant", reg: "Literary / Vivid", def: "Friendly, good-natured, or easy to talk to.", ex: "Our new manager has an <span class='context-highlight'>affable</span> demeanor." },
-        { word: "Apprehensive", basic: "nervous / worried", reg: "Neutral", def: "Anxious or fearful that something unpleasant will happen.", ex: "Candidates felt <span class='context-highlight'>apprehensive</span> prior to the interview." },
-        { word: "Reluctant", basic: "unwilling / hesitant", reg: "Neutral", def: "Unwilling and hesitant; disinclined.", ex: "He was <span class='context-highlight'>reluctant</span> to accept the new conditions." },
-        { word: "Impartial", basic: "fair / neutral", reg: "Formal / Essay", def: "Treating all parties equally; unbiased.", ex: "Judges must remain completely <span class='context-highlight'>impartial</span>." }
+        { word: "Conscientious", basic: "hardworking", alt: "", reg: "Formal", def: "Wishing to do work or duty thoroughly.", ex: "She is a <span class='context-highlight'>conscientious</span> worker who double-checks details." },
+        { word: "Hospitable", basic: "welcoming", alt: "", reg: "Formal", def: "Friendly and welcoming to visitors.", ex: "The local residents were exceptionally <span class='context-highlight'>hospitable</span>." },
+        { word: "Affable", basic: "pleasant", alt: "", reg: "Literary", def: "Friendly, good-natured, or easy to talk to.", ex: "Our new manager has an <span class='context-highlight'>affable</span> demeanor." },
+        { word: "Apprehensive", basic: "nervous", alt: "", reg: "Neutral", def: "Anxious or fearful that something unpleasant will happen.", ex: "Candidates felt <span class='context-highlight'>apprehensive</span> prior to the interview." },
+        { word: "Reluctant", basic: "unwilling", alt: "hesitant", reg: "Neutral", def: "Unwilling and hesitant; disinclined.", ex: "He was <span class='context-highlight'>reluctant</span> to accept the new conditions." },
+        { word: "Impartial", basic: "fair", alt: "", reg: "Formal", def: "Treating all parties equally; unbiased.", ex: "Judges must remain completely <span class='context-highlight'>impartial</span>." }
       ],
       "Environment, Places & Tourism": [
-        { word: "Picturesque", basic: "pretty / scenic", reg: "Travel / Review", def: "Visually attractive in a quaint or charming way.", ex: "We stayed in a <span class='context-highlight'>picturesque</span> village in the mountains." },
-        { word: "Scenic", basic: "nice view", reg: "Neutral", def: "Providing views of impressive natural scenery.", ex: "They took the <span class='context-highlight'>scenic</span> coastal route back home." },
-        { word: "Hectic", basic: "busy / crazy", reg: "Spoken / Informal", def: "Full of frantic activity and haste.", ex: "I survived a <span class='context-highlight'>hectic</span> week at the office." },
-        { word: "Bustling", basic: "lively / crowded", reg: "Vivid / Travel", def: "Full of activity and energy.", ex: "The city center features a <span class='context-highlight'>bustling</span> street market." },
-        { word: "Obsolete", basic: "outdated / old", reg: "Academic / Tech", def: "No longer produced or used; out of date.", ex: "Digital technology quickly renders old hardware <span class='context-highlight'>obsolete</span>." },
-        { word: "Sustainable", basic: "eco-friendly / green", reg: "Academic / Essay", def: "Conserving balance by avoiding depletion of resources.", ex: "The city is promoting <span class='context-highlight'>sustainable</span> transport initiatives." }
+        { word: "Picturesque", basic: "pretty", alt: "", reg: "Neutral", def: "Visually attractive in a quaint or charming way.", ex: "We stayed in a <span class='context-highlight'>picturesque</span> village in the mountains." },
+        { word: "Scenic", basic: "beautiful", alt: "", reg: "Neutral", def: "Providing views of impressive natural scenery.", ex: "They took the <span class='context-highlight'>scenic</span> coastal route back home." },
+        { word: "Hectic", basic: "busy", alt: "", reg: "Informal", def: "Full of frantic activity and haste.", ex: "I survived a <span class='context-highlight'>hectic</span> week at the office." },
+        { word: "Bustling", basic: "lively", alt: "", reg: "Literary", def: "Full of activity and energy.", ex: "The city center features a <span class='context-highlight'>bustling</span> street market." },
+        { word: "Obsolete", basic: "old", alt: "outdated", reg: "Academic", def: "No longer produced or used; out of date.", ex: "Digital technology quickly renders old hardware <span class='context-highlight'>obsolete</span>." },
+        { word: "Sustainable", basic: "green", alt: "eco-friendly", reg: "Academic", def: "Conserving balance by avoiding depletion of resources.", ex: "The city is promoting <span class='context-highlight'>sustainable</span> transport initiatives." }
       ],
       "Cost & Value": [
-        { word: "Affordable", basic: "cheap enough / fair price", reg: "Formal / Review", def: "Inexpensive; reasonably priced.", ex: "The initiative provides <span class='context-highlight'>affordable</span> housing options." },
-        { word: "Reasonable", basic: "fair / okay price", reg: "Neutral", def: "Fair and sensible in cost.", ex: "The restaurant offers delicious meals at <span class='context-highlight'>reasonable</span> rates." },
-        { word: "Exorbitant", basic: "overpriced / too expensive", reg: "Formal / Complaint", def: "Unreasonably high in price.", ex: "Tourists complained about <span class='context-highlight'>exorbitant</span> hotel prices." },
-        { word: "Priceless", basic: "invaluable / highly precious", reg: "Literary / Vivid", def: "So precious that its value cannot be calculated.", ex: "Museum vaults preserve <span class='context-highlight'>priceless</span> historic artifacts." }
+        { word: "Affordable", basic: "cheap", alt: "", reg: "Formal", def: "Inexpensive; reasonably priced.", ex: "The initiative provides <span class='context-highlight'>affordable</span> housing options." },
+        { word: "Reasonable", basic: "fair", alt: "", reg: "Neutral", def: "Fair and sensible in cost.", ex: "The restaurant offers delicious meals at <span class='context-highlight'>reasonable</span> rates." },
+        { word: "Exorbitant", basic: "too expensive", alt: "overpriced", reg: "Formal", def: "Unreasonably high in price.", ex: "Tourists complained about <span class='context-highlight'>exorbitant</span> hotel prices." },
+        { word: "Priceless", basic: "very valuable", alt: "invaluable", reg: "Literary", def: "So precious that its value cannot be calculated.", ex: "Museum vaults preserve <span class='context-highlight'>priceless</span> historic artifacts." }
       ],
       "Speed, Change & Time": [
-        { word: "Rapid", basic: "fast / quick", reg: "Academic", def: "Happening in a short time or at high speed.", ex: "The city experienced <span class='context-highlight'>rapid</span> growth over five years." },
-        { word: "Abrupt", basic: "sudden", reg: "Neutral", def: "Sudden and unexpected.", ex: "The conference came to an <span class='context-highlight'>abrupt</span> end." },
-        { word: "Gradual", basic: "slow / step-by-step", reg: "Neutral", def: "Taking place or progressing slowly by degrees.", ex: "We noticed a <span class='context-highlight'>gradual</span> improvement in patient recovery." },
-        { word: "Fleeting", basic: "brief / short-lived", reg: "Literary", def: "Lasting for a very short time.", ex: "He caught a <span class='context-highlight'>fleeting</span> glimpse of the rare bird." },
-        { word: "Inevitable", basic: "unavoidable / sure to happen", reg: "Academic / Essay", def: "Certain to happen; unavoidable.", ex: "Change is an <span class='context-highlight'>inevitable</span> part of organizational growth." }
+        { word: "Rapid", basic: "fast", alt: "", reg: "Academic", def: "Happening in a short time or at high speed.", ex: "The city experienced <span class='context-highlight'>rapid</span> growth over five years." },
+        { word: "Abrupt", basic: "sudden", alt: "", reg: "Neutral", def: "Sudden and unexpected.", ex: "The conference came to an <span class='context-highlight'>abrupt</span> end." },
+        { word: "Gradual", basic: "slow", alt: "", reg: "Neutral", def: "Taking place or progressing slowly by degrees.", ex: "We noticed a <span class='context-highlight'>gradual</span> improvement in patient recovery." },
+        { word: "Fleeting", basic: "short", alt: "short-lived", reg: "Literary", def: "Lasting for a very short time.", ex: "He caught a <span class='context-highlight'>fleeting</span> glimpse of the rare bird." },
+        { word: "Inevitable", basic: "sure to happen", alt: "unavoidable", reg: "Academic", def: "Certain to happen; unavoidable.", ex: "Change is an <span class='context-highlight'>inevitable</span> part of organizational growth." }
       ],
       "Difficulty & Workload": [
-        { word: "Arduous", basic: "tough / hard", reg: "Literary / Formal", def: "Involving strenuous effort; difficult and tiring.", ex: "Hikers completed an <span class='context-highlight'>arduous</span> climb to the peak." },
-        { word: "Demanding", basic: "tiring / tough", reg: "Work / Academic", def: "Requiring much skill, effort, or attention.", ex: "Managing large accounts is a <span class='context-highlight'>demanding</span> position." },
-        { word: "Straightforward", basic: "easy / simple", reg: "Neutral", def: "Uncomplicated and easy to do or understand.", ex: "The instructions are clear and <span class='context-highlight'>straightforward</span>." },
-        { word: "Effortless", basic: "easy / natural", reg: "Literary / Vivid", def: "Requiring no apparent physical or mental exertion.", ex: "She performed the piece with <span class='context-highlight'>effortless</span> grace." }
+        { word: "Arduous", basic: "hard", alt: "", reg: "Formal", def: "Involving strenuous effort; difficult and tiring.", ex: "Hikers completed an <span class='context-highlight'>arduous</span> climb to the peak." },
+        { word: "Demanding", basic: "tiring", alt: "", reg: "Formal", def: "Requiring much skill, effort, or attention.", ex: "Managing large accounts is a <span class='context-highlight'>demanding</span> position." },
+        { word: "Straightforward", basic: "easy", alt: "", reg: "Neutral", def: "Uncomplicated and easy to do or understand.", ex: "The instructions are clear and <span class='context-highlight'>straightforward</span>." },
+        { word: "Effortless", basic: "easy", alt: "", reg: "Literary", def: "Requiring no apparent physical or mental exertion.", ex: "She performed the piece with <span class='context-highlight'>effortless</span> grace." }
       ],
       "Frequency & Prevalence": [
-        { word: "Widespread", basic: "common everywhere", reg: "Academic", def: "Found or distributed over a large area or group.", ex: "The proposal received <span class='context-highlight'>widespread</span> public approval." },
-        { word: "Prevalent", basic: "common", reg: "Formal", def: "Widespread in a particular area or time.", ex: "Hybrid work policies are increasingly <span class='context-highlight'>prevalent</span>." },
-        { word: "Scarce", basic: "rare / hard to find", reg: "Formal / Science", def: "Insufficient for demand; rare.", ex: "Clean fresh water is becoming <span class='context-highlight'>scarce</span> in the region." },
-        { word: "Unprecedented", basic: "never seen before", reg: "News / Essay", def: "Never done or known before.", ex: "The economy faced an <span class='context-highlight'>unprecedented</span> global event." }
+        { word: "Widespread", basic: "common", alt: "", reg: "Academic", def: "Found or distributed over a large area or group.", ex: "The proposal received <span class='context-highlight'>widespread</span> public approval." },
+        { word: "Prevalent", basic: "common", alt: "", reg: "Formal", def: "Widespread in a particular area or time.", ex: "Hybrid work policies are increasingly <span class='context-highlight'>prevalent</span>." },
+        { word: "Scarce", basic: "rare", alt: "", reg: "Formal", def: "Insufficient for demand; rare.", ex: "Clean fresh water is becoming <span class='context-highlight'>scarce</span> in the region." },
+        { word: "Unprecedented", basic: "never seen before", alt: "", reg: "Formal", def: "Never done or known before.", ex: "The economy faced an <span class='context-highlight'>unprecedented</span> global event." }
       ],
       "Certainty & Clarity": [
-        { word: "Bound (to)", basic: "sure to", reg: "Speaking / Essay", def: "Certain or extremely likely to happen.", ex: "With proper preparation, you are <span class='context-highlight'>bound</span> to succeed." },
-        { word: "Evident", basic: "clear / obvious", reg: "Academic", def: "Plain or obvious; clearly seen or understood.", ex: "It became <span class='context-highlight'>evident</span> that revision was necessary." },
-        { word: "Unmistakable", basic: "clear / distinct", reg: "Vivid / Review", def: "Not able to be mistaken for anything else; clear.", ex: "The singer performed with an <span class='context-highlight'>unmistakable</span> voice." }
+        { word: "Bound (to)", basic: "sure to", alt: "", reg: "Neutral", def: "Certain or extremely likely to happen.", ex: "With proper preparation, you are <span class='context-highlight'>bound</span> to succeed." },
+        { word: "Evident", basic: "clear", alt: "obvious", reg: "Academic", def: "Plain or obvious; clearly seen or understood.", ex: "It became <span class='context-highlight'>evident</span> that revision was necessary." },
+        { word: "Unmistakable", basic: "clear", alt: "distinct", reg: "Neutral", def: "Not able to be mistaken for anything else; clear.", ex: "The singer performed with an <span class='context-highlight'>unmistakable</span> voice." }
       ]
     };
 
@@ -1250,14 +1257,23 @@
       'linear-gradient(135deg, #F2FAF8 0%, #E6F3F0 100%)'
     ];
 
+    /* pronunciation: the browser reads the word (British English when available) */
+    function pickVoice(){ try { const v = speechSynthesis.getVoices(); return v.find(x=>/en-GB/i.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/i.test(x.name)) || v.find(x=>/en-GB/i.test(x.lang)) || v.find(x=>/^en/i.test(x.lang)) || null; } catch(e){ return null; } }
+    function say(text, rate){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; const v = pickVoice(); if (v) u.voice = v; u.rate = rate || 0.9; speechSynthesis.speak(u); } catch(e){} }
+    function sayWord(w){ say(w, 0.85); }
+    function saySentence(btn){ const p = btn.closest('p'); if (p) say(p.textContent.replace('🔊','').trim(), 0.95); }
+    try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
+
     function renderExposure(cat) {
       const grid = document.getElementById('exposure-grid-content');
       grid.innerHTML = adjectiveData[cat].map((item, i) => `
         <div class="exposure-card" style="background: ${cardWatercolours[i % cardWatercolours.length]};">
-          <span class="badge-basic">${item.basic}</span>
-          <h3>${item.word} <span class="badge-register">${item.reg}</span></h3>
+          <div class="card-top"><span class="badge-basic">${item.basic}</span><span class="badge-register">${item.reg}</span></div>
+          <h3>${item.word}${item.alt ? ` <span class="alt-word">– ${item.alt}</span>` : ''}
+            <button type="button" class="say-btn" onclick="sayWord(${JSON.stringify(item.word.replace(/\s*\(.*?\)/,'') + (item.alt ? ', ' + item.alt : '')).replace(/"/g,'&quot;')})" aria-label="Listen to ${item.word}" title="Listen">🔊</button>
+</h3>
           <p style="margin-bottom:10px; font-size:16px; color:var(--text-2);">${item.def}</p>
-          <p style="font-size:17px; line-height: 1.6;">${item.ex}</p>
+          <p style="font-size:17px; line-height: 1.6;">${item.ex} <button type="button" class="say-btn small" onclick="saySentence(this)" aria-label="Listen to the example" title="Listen to the example">🔊</button></p>
         </div>
       `).join('');
     }
