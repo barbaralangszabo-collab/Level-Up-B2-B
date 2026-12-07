@@ -201,7 +201,7 @@
     .app-container { width: 100%; max-width: 1150px; display: flex; flex-direction: column; gap: 24px; }
 
     header { text-align: center; margin-bottom: 8px; }
-    h1.app-title { font-size: 58px; font-weight: 700; font-family: var(--hero-font-display); background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    h1.app-title { font-size: 66px; font-weight: 700; font-family: var(--hero-font-display); background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
 
     /* PROGRESS TRACKER BAR */
     .progress-tracker-card {
@@ -246,9 +246,9 @@
     .title-row { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 6px; }
     .title-balloons { display: inline-flex; align-items: flex-end; gap: 12px; }
     .title-balloons img { height: 86px; width: auto; animation: balloon-float 6s ease-in-out infinite; }
-    .title-balloons img:nth-child(1) { height: 98px; animation-delay: 0s; }
-    .title-balloons img:nth-child(2) { height: 70px; margin-bottom: 6px; animation-delay: 1s; }
-    .title-balloons img:nth-child(3) { height: 118px; animation-delay: 2s; }
+    .title-balloons img:nth-child(1) { height: 112px; animation-delay: 0s; }
+    .title-balloons img:nth-child(2) { height: 80px; margin-bottom: 6px; animation-delay: 1s; }
+    .title-balloons img:nth-child(3) { height: 134px; animation-delay: 2s; }
     @keyframes balloon-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
     @keyframes balloon-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
     
@@ -401,7 +401,7 @@
       body { font-size: 16px; }
       #main-app-content { padding: 14px; }
       .app-container { gap: 16px; }
-      h1.app-title { font-size: 38px; }
+      h1.app-title { font-size: 43px; }
       h2 { font-size: 25px; }
       .card { padding: 18px; }
       .instruction { font-size: 16px; margin-bottom: 18px; }
@@ -487,16 +487,16 @@
     @media (max-width: 760px) {
       .title-row { flex-wrap: nowrap; gap: 10px; }
       .title-balloons { gap: 6px; flex-shrink: 0; }
-      .title-balloons img:nth-child(1) { height: 50px; }
-      .title-balloons img:nth-child(2) { height: 36px; margin-bottom: 4px; }
-      .title-balloons img:nth-child(3) { height: 60px; }
+      .title-balloons img:nth-child(1) { height: 56px; }
+      .title-balloons img:nth-child(2) { height: 40px; margin-bottom: 4px; }
+      .title-balloons img:nth-child(3) { height: 67px; }
     }
 
     @media (max-width: 380px) {
-      h1.app-title { font-size: 31px; white-space: nowrap; }
-      .title-balloons img:nth-child(1) { height: 42px; }
-      .title-balloons img:nth-child(2) { height: 30px; }
-      .title-balloons img:nth-child(3) { height: 50px; }
+      h1.app-title { font-size: 33px; white-space: nowrap; }
+      .title-balloons img:nth-child(1) { height: 45px; }
+      .title-balloons img:nth-child(2) { height: 32px; }
+      .title-balloons img:nth-child(3) { height: 54px; }
     }
 
     /* ===== Framed intro text ===== */
